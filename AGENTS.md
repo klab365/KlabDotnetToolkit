@@ -89,8 +89,8 @@ dotnet restore
 
 - **Solution**: `KlabDotnetToolkit.sln`
 - **Source**: All projects (libraries and tests) are in `src/` directory
-- **Libraries**: Target .NET Standard 2.1 for maximum compatibility
-- **Tests**: Target .NET 9.0 and use  xUnit frameworks
+- **Libraries**: Target .NET 8, .NET 9, .NET 10, and .NET 11
+- **Tests**: Target .NET 8, .NET 9, .NET 10, and .NET 11 and use xUnit frameworks
 - **Build Automation**: Uses [Just](https://github.com/casey/just) command runner
 
 ### Project Naming Convention
@@ -259,12 +259,22 @@ public Result<User> GetUser(int id)
 - **Code Quality**: SonarQube integration for static analysis
 - **Warnings as Errors**: All warnings are treated as errors in production code
 
+## Git Workflow
+
+- Work on a topic branch based on `main`; do not commit directly to `main`.
+- Commit messages must follow Conventional Commits: `<type>(<scope>): <description>`. The scope is optional; use `!` before the colon for breaking changes and add a `BREAKING CHANGE:` footer when needed.
+- Use types such as `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, and `chore` according to the change.
+- Keep the subject concise, use imperative wording, and omit the trailing period.
+- Keep each commit focused on one logical change. Do not amend or rewrite commits that have already been pushed unless requested.
+- Pull request titles must follow the same Conventional Commit format. Include a concise description and validation status in the PR body.
+- Rebase topic branches onto `main` before merging and avoid merge commits; CI enforces this.
+
 ## Common Package References
 
 All production projects automatically include:
-- `Microsoft.Extensions.DependencyInjection.Abstractions` (9.0.2)
-- `Microsoft.Extensions.Logging.Abstractions` (9.0.2)
-- `Microsoft.CodeAnalysis.NetAnalyzers` (9.0.0)
+- `Microsoft.Extensions.DependencyInjection.Abstractions` (10.0.5 for .NET 8–10; 11.0.1 for .NET 11)
+- `Microsoft.Extensions.Logging.Abstractions` (10.0.5 for .NET 8–10; 11.0.1 for .NET 11)
+- `Microsoft.CodeAnalysis.NetAnalyzers` (10.0.201)
 
 All test projects automatically include:
 - MSTest (2.2.10)

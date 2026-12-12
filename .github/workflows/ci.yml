@@ -27,7 +27,7 @@ jobs:
             exit 1
           fi
 
-  format:
+  checks:
     runs-on: ubuntu-latest
 
     steps:
@@ -40,8 +40,28 @@ jobs:
           cache: true
           experimental: true
 
-      - name: Run dotnet format
+      - name: Check formatting
         run: mise run check-format
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Run tests for all target frameworks
+        run: |
+          mkdir -p ./tmp
+          dotnet-coverage collect -f xml \
+            -o ./tmp/coverage.xml \
+            "dotnet test --logger:junit;MethodFormat=Class;LogFilePath=./tmp/{assembly}.results.xml"
+
+      - name: SonarQubeScan
+        uses: SonarSource/sonarqube-scan-action@a31c9398be7ace6bbfaf30c0bd5d415f843d45e9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   aot-compatibility:
     runs-on: ubuntu-latest
@@ -59,9 +79,9 @@ jobs:
       - name: Publish and run Native AOT smoke test
         run: |
           dotnet publish src/Klab.Toolkit.AotSmokeTest/Klab.Toolkit.AotSmokeTest.csproj -c Release -r linux-x64 -p:Version=0.0.0
-          ./src/Klab.Toolkit.AotSmokeTest/bin/Release/net10.0/linux-x64/publish/Klab.Toolkit.AotSmokeTest
+          ./src/Klab.Toolkit.AotSmokeTest/bin/Release/net11.0/linux-x64/publish/Klab.Toolkit.AotSmokeTest
 
-  build-and-test:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -78,11 +98,3 @@ jobs:
 
       - name: Build
         run: mise run build Release -p:Version=0.0.0
-
-      - name: Test
-        run: mise run tests --output ./tmp
-
-      - name: SonarQubeScan
-        uses: SonarSource/sonarqube-scan-action@a31c9398be7ace6bbfaf30c0bd5d415f843d45e9
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

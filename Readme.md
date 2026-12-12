@@ -3,7 +3,7 @@
 A comprehensive collection of .NET libraries designed to accelerate development with proven patterns, utilities, and abstractions. Each package can be consumed independently, providing maximum flexibility for your .NET applications.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![.NET](https://img.shields.io/badge/.NET-net8.0%20%7C%20net9.0%20%7C%20net10.0-blue.svg)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-net8.0%20%7C%20net9.0%20%7C%20net10.0%20%7C%20net11.0-blue.svg)](https://dotnet.microsoft.com/)
 
 ## 🚀 Quick Start
 
@@ -216,7 +216,8 @@ public sealed class EmailAddress : ValueObject
 
 ### Prerequisites
 
-- [.NET SDK 10.0](https://dotnet.microsoft.com/download)
+- [.NET SDK 11.0](https://dotnet.microsoft.com/download)
+- .NET runtimes 8.0–11.0 to run the full test suite
 - [mise](https://mise.jdx.dev/) - task runner and tool version manager
 
 ### Building the Solution
@@ -260,7 +261,7 @@ mise run check
 
 ## 📋 Compatibility
 
-- **Target Frameworks**: .NET 8, .NET 9, and .NET 10
+- **Target Frameworks**: .NET 8, .NET 9, .NET 10, and .NET 11
 - **Native AOT**: Libraries are analyzed for trimming and AOT compatibility; Messaging has an AOT smoke test in CI
 - **Platforms**: Windows, macOS, Linux
 

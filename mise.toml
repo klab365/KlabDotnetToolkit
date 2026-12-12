@@ -2,7 +2,7 @@
 experimental = true
 
 [tools]
-dotnet = "10.0"
+dotnet = "11"
 "dotnet:dotnet-coverage" = "18.5.2"
 "dotnet:dotnet-format" = "5.1.250801"
 
