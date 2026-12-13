@@ -64,6 +64,16 @@ internal sealed class Mediator : IMediator
         }
     }
 
+    public async Task<Result> PublishAndWaitAsync<TEvent>(TEvent @event, CancellationToken cancellationToken = default) where TEvent : EventBase
+    {
+        Result[] registeredHandlerResults = await _eventHandlerMediator.PublishToHandlersAsync(@event, cancellationToken);
+        IEnumerable<Task<Result>> localHandlerTasks = _localEventHandlers.TryGetValue(typeof(TEvent), out ConcurrentBag<LocalHandlerEntry>? entries)
+            ? entries.Select(entry => entry.Wrapper(@event, cancellationToken))
+            : [];
+        Result[] localHandlerResults = await Task.WhenAll(localHandlerTasks);
+        return registeredHandlerResults.Concat(localHandlerResults).FirstOrDefault(static result => result.IsFailure) ?? Result.Success();
+    }
+
     public Result Subscribe<TEvent>(Func<TEvent, CancellationToken, Task<Result>> handler) where TEvent : EventBase
     {
         ConcurrentBag<LocalHandlerEntry> entries = _localEventHandlers.GetOrAdd(typeof(TEvent), _ => []);

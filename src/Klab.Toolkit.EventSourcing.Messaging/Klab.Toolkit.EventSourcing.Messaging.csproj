@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.Hosting" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Klab.Toolkit.EventSourcing\Klab.Toolkit.EventSourcing.csproj" />
+        <ProjectReference Include="..\Klab.Toolkit.Messaging\Klab.Toolkit.Messaging.csproj" />
+    </ItemGroup>
+</Project>

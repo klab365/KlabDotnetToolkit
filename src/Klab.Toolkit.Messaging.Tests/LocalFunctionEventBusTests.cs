@@ -43,6 +43,17 @@ public class LocalFunctionEventBusTests
     }
 
     [Fact]
+    public async Task PublishAndWaitAsync_WaitsForLocalHandlers()
+    {
+        _eventBus.Subscribe<TestEvent1>(IncreaseCounterAsync);
+
+        Result result = await _eventBus.PublishAndWaitAsync(new TestEvent1());
+
+        result.IsSuccess.Should().BeTrue();
+        _counter.Should().Be(1);
+    }
+
+    [Fact]
     public async Task SubscribeUnsubscribeTest()
     {
         // arrange

@@ -32,6 +32,11 @@ public interface IMediator
     Task<Result> PublishAsync<TEvent>(TEvent @event, CancellationToken cancellationToken = default) where TEvent : EventBase;
 
     /// <summary>
+    /// Publishes an event and waits for its registered handlers to finish.
+    /// </summary>
+    Task<Result> PublishAndWaitAsync<TEvent>(TEvent @event, CancellationToken cancellationToken = default) where TEvent : EventBase;
+
+    /// <summary>
     /// Subscribes to an event to a local function
     /// </summary>
     /// <typeparam name="TEvent"></typeparam>
