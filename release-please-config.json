@@ -3,7 +3,8 @@
   "packages": {
     ".": {
       "release-type": "simple",
-      "changelog-path": "Changelog.md"
+      "changelog-path": "Changelog.md",
+      "exclude-merge-commits": true
     }
   }
 }
