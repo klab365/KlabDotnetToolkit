@@ -13,6 +13,28 @@ namespace Klab.Toolkit.Messaging.Tests;
 public class DependencyInjectionTests
 {
     [Fact]
+    public void AddKlabToolkitMessaging_WithoutConfiguration_UsesNullMessagingLogger()
+    {
+        ServiceCollection services = new();
+        services.AddKlabToolkitMessaging();
+
+        ServiceProvider provider = services.BuildServiceProvider();
+
+        provider.GetRequiredService<IMessagingLogger>().Should().BeOfType<NullMessagingLogger>();
+    }
+
+    [Fact]
+    public void AddKlabToolkitMessaging_WithConfiguration_AppliesConfiguration()
+    {
+        ServiceCollection services = new();
+        services.AddKlabToolkitMessaging(configuration => configuration.EventProcessingRetryCount = 3);
+
+        ServiceProvider provider = services.BuildServiceProvider();
+
+        provider.GetRequiredService<MessagingModuleConfiguration>().EventProcessingRetryCount.Should().Be(3);
+    }
+
+    [Fact]
     public void AddEventHandler_WithTransientLifetime_RegistersHandlerAndWrapper()
     {
         ServiceCollection services = new();

@@ -1,4 +1,4 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
@@ -30,6 +30,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Klab.Toolkit.ValueObjects.Tests", "src\Klab.Toolkit.ValueObjects.Tests\Klab.Toolkit.ValueObjects.Tests.csproj", "{8C7784B7-89BC-4B5C-9BEF-56A1EE1C5825}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Klab.Toolkit.Messaging.Abstractions", "src\Klab.Toolkit.Messaging.Abstractions\Klab.Toolkit.Messaging.Abstractions.csproj", "{BE6AEC30-CDAE-4167-848B-B1BA10637D5D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Klab.Toolkit.Messaging.PostgreSql", "src\Klab.Toolkit.Messaging.PostgreSql\Klab.Toolkit.Messaging.PostgreSql.csproj", "{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Klab.Toolkit.Messaging.PostgreSql.Tests", "src\Klab.Toolkit.Messaging.PostgreSql.Tests\Klab.Toolkit.Messaging.PostgreSql.Tests.csproj", "{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -197,6 +201,33 @@ Global
 		{BE6AEC30-CDAE-4167-848B-B1BA10637D5D}.Release|x64.Build.0 = Release|Any CPU
 		{BE6AEC30-CDAE-4167-848B-B1BA10637D5D}.Release|x86.ActiveCfg = Release|Any CPU
 		{BE6AEC30-CDAE-4167-848B-B1BA10637D5D}.Release|x86.Build.0 = Release|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Debug|x64.Build.0 = Debug|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Debug|x86.Build.0 = Debug|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Release|x64.ActiveCfg = Release|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Release|x64.Build.0 = Release|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Release|x86.ActiveCfg = Release|Any CPU
+		{ECE4EF2B-2659-4BDD-AA01-BEB5DD10EF41}.Release|x86.Build.0 = Release|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Debug|x64.Build.0 = Debug|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Debug|x86.Build.0 = Debug|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Release|x64.ActiveCfg = Release|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Release|x64.Build.0 = Release|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Release|x86.ActiveCfg = Release|Any CPU
+		{7D33EFD5-7E72-45E6-8E24-620C96FF80D0}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{0A3178A1-D699-4C50-B468-82FE924973FC} = {7A78ADA0-F91F-4F9E-9C57-315C533EF79B}

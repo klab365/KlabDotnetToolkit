@@ -10,23 +10,23 @@ This document provides essential guidelines for AI coding agents working on the 
 * No explanations: Do not provide explanations or justifications for the code changes. The code should speak for itself.
 * No comments: Avoid adding comments to the code unless absolutely necessary for clarity.
 * Do not run commands without explicit instruction or permission: Do not execute any commands or scripts without explicit instruction or permission from the user. Always ask for confirmation before running any code that could have side effects.
-* Before presenting code changes as complete, you are explicitly authorized to run `mise format` and `mise test` to format and validate them. These commands do not require additional confirmation.
+* Before presenting code changes as complete, you are explicitly authorized to run `mise format` and `mise tests` to format and validate them. These commands do not require additional confirmation.
 
 ## Build, Test, and Lint Commands
 
 ### Setup
 ```bash
-# Install required global tools (dotnet-format, dotnet-coverage)
-just setup
+# Install project tools and restore dependencies
+mise install
 ```
 
 ### Build
 ```bash
 # Build in Debug mode (default)
-just build
+mise build
 
 # Build in Release mode
-just build Release
+mise build Release
 
 # Using dotnet CLI directly
 dotnet build -c Debug
@@ -36,10 +36,10 @@ dotnet build -c Release
 ### Test
 ```bash
 # Run all tests with coverage (output to ./tmp)
-just test
+mise tests
 
-# Run tests with custom report path
-just test ./my-reports
+# Run tests with a custom report path
+mise tests --output ./my-reports
 
 # Run a single test project
 dotnet test src/Klab.Toolkit.Common.Tests/Klab.Toolkit.Common.Tests.csproj
@@ -57,10 +57,10 @@ dotnet coverage collect -f xml -o ./tmp/coverage.xml "dotnet test"
 ### Format and Lint
 ```bash
 # Format code
-just format
+mise format
 
 # Check formatting without making changes
-just check-format
+mise check-format
 
 # Using dotnet-format directly
 dotnet format
@@ -70,7 +70,7 @@ dotnet format --verify-no-changes
 ### Clean
 ```bash
 # Clean build artifacts
-just clean
+mise clean
 
 # Using dotnet CLI
 dotnet clean
@@ -79,7 +79,7 @@ dotnet clean
 ### Restore
 ```bash
 # Restore NuGet packages
-just restore
+mise restore
 
 # Using dotnet CLI
 dotnet restore
@@ -91,7 +91,7 @@ dotnet restore
 - **Source**: All projects (libraries and tests) are in `src/` directory
 - **Libraries**: Target .NET 8, .NET 9, .NET 10, and .NET 11
 - **Tests**: Target .NET 8, .NET 9, .NET 10, and .NET 11 and use xUnit frameworks
-- **Build Automation**: Uses [Just](https://github.com/casey/just) command runner
+- **Build Automation**: Uses mise tasks defined in `mise.toml`
 
 ### Project Naming Convention
 - Library: `Klab.Toolkit.[ModuleName]`

@@ -11,6 +11,20 @@ namespace Klab.Toolkit.Messaging;
 public static class MessagingModule
 {
     /// <summary>
+    /// Adds the messaging module using the supplied configuration.
+    /// </summary>
+    /// <param name="services">The service collection.</param>
+    /// <param name="configure">Optional messaging configuration callback.</param>
+    /// <returns>The service collection.</returns>
+    [RequiresUnreferencedCode("Type-based queue and logger registration is not supported with trimming or Native AOT. Use AddMessagingModule<TLogger>.")]
+    public static IServiceCollection AddKlabToolkitMessaging(
+        this IServiceCollection services,
+        Action<MessagingModuleConfiguration>? configure = null)
+    {
+        return services.AddMessagingModule(configure);
+    }
+
+    /// <summary>
     /// Adds the messaging module to the service collection
     /// </summary>
     /// <param name="services"></param>
@@ -23,6 +37,7 @@ public static class MessagingModule
         configure?.Invoke(configuration);
         ValidateConfiguration(configuration);
         services.AddSingleton(configuration);
+        services.AddLogging();
 
         RegisterEventQueue(services, configuration);
         RegisterMessagingLogger(services, configuration);

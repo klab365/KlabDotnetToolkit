@@ -17,6 +17,7 @@ namespace Klab.Toolkit.Messaging;
 internal sealed class MessagingHandlerMediator
 {
     private readonly IServiceProvider _serviceProvider;
+    private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<MessagingHandlerMediator> _logger;
     private readonly IMessagingLogger _messagingLogger;
     private readonly Dictionary<Type, IEventHandlerWrapperRegistration> _eventHandlers;
@@ -24,9 +25,14 @@ internal sealed class MessagingHandlerMediator
     private readonly Dictionary<(Type RequestType, Type ResponseType), IStreamRequestResponseHandlerWrapperRegistration> _streamRequestHandlers;
     private readonly IEventHandlerProcessingStrategy _eventProcessingStrategy;
 
-    public MessagingHandlerMediator(IServiceProvider serviceProvider, ILogger<MessagingHandlerMediator> logger, IMessagingLogger messagingLogger)
+    public MessagingHandlerMediator(
+        IServiceProvider serviceProvider,
+        IServiceScopeFactory scopeFactory,
+        ILogger<MessagingHandlerMediator> logger,
+        IMessagingLogger messagingLogger)
     {
         _serviceProvider = serviceProvider;
+        _scopeFactory = scopeFactory;
         _logger = logger;
         _messagingLogger = messagingLogger;
         _eventProcessingStrategy = serviceProvider.GetRequiredService<IEventHandlerProcessingStrategy>();
@@ -48,7 +54,27 @@ internal sealed class MessagingHandlerMediator
                 return [];
             }
 
-            return await _eventProcessingStrategy.Handle(eventHandler.GetHandlers(_serviceProvider, @event), @event, cancellationToken);
+            await using AsyncServiceScope scope = _scopeFactory.CreateAsyncScope();
+            IEnumerable<EventHandlerExecutor> handlers = eventHandler.GetHandlers(scope.ServiceProvider, @event);
+            IEventHandlerInbox? inbox = scope.ServiceProvider.GetService<IEventHandlerInbox>();
+            if (inbox is null)
+            {
+                return await _eventProcessingStrategy.Handle(handlers, @event, cancellationToken);
+            }
+
+            return await inbox.ProcessAsync(
+                @event,
+                async token =>
+                {
+                    List<Result> results = [];
+                    foreach (EventHandlerExecutor handler in handlers)
+                    {
+                        results.Add(await handler.HandlerCallback(@event, token));
+                    }
+
+                    return [.. results];
+                },
+                cancellationToken);
         }
         catch (Exception ex)
         {

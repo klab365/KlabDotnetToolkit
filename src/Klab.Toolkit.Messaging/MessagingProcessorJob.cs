@@ -39,12 +39,14 @@ internal sealed class MessagingProcessorJob : BackgroundService
         {
             if (_configuration.EnableIdempotency && _processedIdempotencyKeys.ContainsKey(@event.IdempotencyKey))
             {
+                await _mediator.MessageQueue.CompleteAsync(@event, stoppingToken);
                 continue;
             }
 
             try
             {
                 await ProcessWithRetryAsync(@event, stoppingToken);
+                await _mediator.MessageQueue.CompleteAsync(@event, stoppingToken);
                 _processedIdempotencyKeys.TryAdd(@event.IdempotencyKey, 0);
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
@@ -55,6 +57,7 @@ internal sealed class MessagingProcessorJob : BackgroundService
             {
                 _logger.LogError(ex, "An error occurred while processing the event {Event}", @event);
                 await DeadLetterAsync(@event, ex, stoppingToken);
+                await _mediator.MessageQueue.FailAsync(@event, stoppingToken);
             }
         }
     }

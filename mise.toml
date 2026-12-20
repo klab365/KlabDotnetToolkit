@@ -2,9 +2,12 @@
 experimental = true
 
 [tools]
-dotnet = "11"
+dotnet = ["8", "9", "10", "11"]
 "dotnet:dotnet-coverage" = "18.5.2"
 "dotnet:dotnet-format" = "5.1.250801"
+
+[env]
+TESTCONTAINERS_RYUK_DISABLED = "true"
 
 [tasks]
 format = "dotnet format --verbosity diagnostic"
