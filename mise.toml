@@ -1,5 +1,6 @@
 [settings]
 experimental = true
+jobs = 1
 
 [tools]
 dotnet = ["8", "9", "10", "11"]
