@@ -18,6 +18,28 @@ public interface IEventQueue
     Task EnqueueAsync(EventBase @event, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Marks an event as successfully processed.
+    /// </summary>
+    /// <param name="event">The processed event.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>A task representing the operation.</returns>
+    Task CompleteAsync(EventBase @event, CancellationToken cancellationToken = default)
+    {
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Marks an event as unsuccessfully processed.
+    /// </summary>
+    /// <param name="event">The event that failed processing.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>A task representing the operation.</returns>
+    Task FailAsync(EventBase @event, CancellationToken cancellationToken = default)
+    {
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
     /// Dequeues events
     /// </summary>
     /// <param name="cancellationToken"></param>
