@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.2.0](https://github.com/klab365/KlabDotnetToolkit/compare/v4.1.0...v4.2.0) (2026-12-20)
+
+
+### Features
+
+* add .NET 11 multi-target support ([d860491](https://github.com/klab365/KlabDotnetToolkit/commit/d860491f8a61f737c229c2092b349db27661a03a))
+* add .NET 11 multi-target support ([1430a68](https://github.com/klab365/KlabDotnetToolkit/commit/1430a688e58292e745089c9dedf962feac54524a))
+* **messaging:** add PostgreSQL transactional outbox and inbox ([315c202](https://github.com/klab365/KlabDotnetToolkit/commit/315c2023379897ec04d743a9fed157dd71dd5af8))
+* **messaging:** add PostgreSQL transactional outbox and inbox ([301a008](https://github.com/klab365/KlabDotnetToolkit/commit/301a0083136e189a939d7523c69b4f3a66f0907f))
+
+
+### Bug Fixes
+
+* **git:** avoid forcing CRLF for all files ([d44ff23](https://github.com/klab365/KlabDotnetToolkit/commit/d44ff2309a68580ab7cf91dca9608b914197249c))
+* **git:** enforce LF line endings ([8bed4bd](https://github.com/klab365/KlabDotnetToolkit/commit/8bed4bd6f1de569a082968aa9e851b6b866d339a))
+* **git:** preserve CRLF for C# files ([1c1c7d5](https://github.com/klab365/KlabDotnetToolkit/commit/1c1c7d51ca0ed21dcb681c3d30a99f610e37f8fd))
+* **release-please:** exclude merge commits from changelog ([0ecb9f4](https://github.com/klab365/KlabDotnetToolkit/commit/0ecb9f4a536848998201066cbcb1a42c8ecc8887))
+* **release-please:** exclude merge commits from changelog ([63a814d](https://github.com/klab365/KlabDotnetToolkit/commit/63a814de2e9be6c83c592868cf859b825a85744a))
+
 ## [4.1.0](https://github.com/klab365/KlabDotnetToolkit/compare/v4.0.0...v4.1.0) (2026-10-13)
 
 
