@@ -7,7 +7,6 @@ All notable changes to this project will be documented in this file.
 
 ### Features
 
-* **messaging:** add PostgreSQL transactional outbox and inbox ([315c202](https://github.com/klab365/KlabDotnetToolkit/commit/315c2023379897ec04d743a9fed157dd71dd5af8))
 * **messaging:** add PostgreSQL transactional outbox and inbox ([301a008](https://github.com/klab365/KlabDotnetToolkit/commit/301a0083136e189a939d7523c69b4f3a66f0907f))
 
 ## [4.2.0](https://github.com/klab365/KlabDotnetToolkit/compare/v4.1.0...v4.2.0) (2026-12-20)
